@@ -398,7 +398,7 @@ CHECKED_IN | OVERDUE | EXTENDED | OVERSTAY  ──check-out──>  CHECKED_OUT
 ## 10. Resolved items
 
 All seven items that were open in v1.0 are **now decided**. Each is recorded in §12 and
-implemented by `plan/plan.md` §1. Nothing in this section changes the functional scope — these are
+implemented by `plan/00-foundations.md` §2. Nothing in this section changes the functional scope — these are
 the implementation choices the specifications deliberately left to the build.
 
 | # | Item (open in v1.0) | Decision | Ref |

@@ -4,16 +4,16 @@
 **Date:** 2026-12-15
 **Status:** Ready to build — every task traces to a decided requirement
 **Derived from:** `requirement.md` v1.1, the 17 module specifications in `specifications/`, the
-Gatehouse design system in `design/`, and the build plan in `plan/plan.md`.
+Gatehouse design system in `design/`, and the per-feature build plans in `plan/`.
 
 ---
 
 ## How to use this document
 
-- `plan/plan.md` says **how** the system is shaped — architecture, data model, API surface, the two
-  invariants. **This document says what to do, in what order, and when each item is done.**
-  It expands the plan's `B1…B10` / `F1…F3` steps into checkable tasks; it does not restate the
-  design decisions behind them.
+- The build plans in `plan/` say **how** the system is shaped — `plan/00-foundations.md` holds the
+  architecture, data model and the two invariants, and one plan per feature covers the rest.
+  **This document says what to do, in what order, and when each item is done.** It expands those
+  plans into checkable tasks; it does not restate the design decisions behind them.
 - Every task carries a **Traces** column naming the requirement identifiers it satisfies
   (`FR-x`, `NFR-x`, `BR-x`, `AC-x`, `D-x`) and the owning module spec under `specifications/`.
   Nothing here exists without a requirement behind it.
@@ -290,7 +290,7 @@ Gatehouse design system in `design/`, and the build plan in `plan/plan.md`.
 
 | # | Task | Traces | Done when |
 |---|---|---|---|
-| T-15.1 | [ ] Run the end-to-end walkthrough from `plan/plan.md` §9 — twelve steps exercising **AC-1 through AC-13** in order, across three sign-ins in one browser. | AC-1…AC-13 | Every step observed and recorded. |
+| T-15.1 | [ ] Run the end-to-end walkthrough from `plan/00-foundations.md` §9 — twelve steps exercising **AC-1 through AC-13** in order, across three sign-ins in one browser. | AC-1…AC-13 | Every step observed and recorded. |
 | T-15.2 | [ ] Visual check: open `design/mockups/index.html` beside the running app and compare each of the eleven screens in both themes and both densities. | D-16 | Each screen matches its mockup. |
 | T-15.3 | [ ] Throttle to Slow 3G and confirm the gate dashboard still loads under 3 seconds. | NFR-2.1 | Measured, not estimated. |
 | T-15.4 | [ ] Run the check-in flow one-handed in portrait on a phone viewport, timed, by someone following only the on-screen labels. | NFR-1.2, NFR-4.3 | Completed in under 60 seconds. |
@@ -424,6 +424,6 @@ deliver it. A requirement with no task against it is a gap.
 - **Camera capture (T-13.4) is the one genuinely tricky frontend piece.** It needs HTTPS or
   `localhost`; `localhost:5173` qualifies, so development works unchanged.
 - **Nothing in this document is an open question.** All seven O-items and all five S-items are
-  decided in `requirement.md` §10 and restated in implementation terms in `plan/plan.md` §1. The
+  decided in `requirement.md` §10 and restated in implementation terms in `plan/00-foundations.md` §2. The
   module specs still carry their original `O-x` markers as provenance — those record what each
   spec deliberately declined to decide, and now resolve to a decided value.

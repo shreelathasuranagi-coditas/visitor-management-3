@@ -1,5 +1,5 @@
 /**
- * The shapes the API serves, per `plan/plan.md` §5 (API surface) and §3 (data model).
+ * The shapes the API serves, per `plan/00-foundations.md` §4 (data model) and the per-feature plans in `plan/` (API surface).
  *
  * These are the contract. Nothing here is mocked: the backend is built against
  * the same plan, and `lib/api.ts` is the only thing that speaks to it.
