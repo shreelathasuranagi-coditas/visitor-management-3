@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gate dashboard — Gatehouse</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body class="role-stripe-security">
+
+<div class="shell">
+
+  <header class="appbar">
+    <a class="brand" href="index.html"><i-icon name="shield" size="22"></i-icon> Gatehouse</a>
+    <span class="context">Today at the gate · Mon 15 Dec</span>
+    <span class="spacer"></span>
+
+    <div class="search" role="search">
+      <i-icon name="search" size="16"></i-icon>
+      <input type="search" placeholder="Name or mobile number" aria-label="Search today's visitors">
+    </div>
+
+    <div class="toggle" style="margin-left:var(--p-space-2)">
+      <button data-set-theme="light" aria-pressed="false" title="Light"><i-icon name="sun" size="14"></i-icon></button>
+      <button data-set-theme="dark" aria-pressed="false" title="Dark"><i-icon name="moon" size="14"></i-icon></button>
+    </div>
+    <div class="toggle">
+      <button data-set-density="office" aria-pressed="true">Office</button>
+      <button data-set-density="gate" aria-pressed="false">Gate</button>
+    </div>
+
+    <button class="user"><span class="av">RK</span> R. Kumar · Security <i-icon name="chevron-down" size="14"></i-icon></button>
+  </header>
+
+  <div class="layout">
+    <aside class="rail">
+      <div class="overline group-label">Gate</div>
+      <nav>
+        <a href="#" aria-current="page"><i-icon name="shield"></i-icon> Gate</a>
+        <a href="visit-log.html"><i-icon name="file-text"></i-icon> Visit log</a>
+      </nav>
+    </aside>
+
+    <main>
+      <div class="page-head">
+        <div>
+          <h1>Today at the gate</h1>
+          <div class="sub">Monday 15 December · all interviewers · updates automatically</div>
+        </div>
+        <a class="btn btn-ghost btn-sm" href="visit-log.html">Looking for another date? Open the visit log</a>
+      </div>
+
+      <!-- stat strip: counts only. No charts in v1 (D-9). -->
+      <div class="stats">
+        <div class="stat">
+          <div class="n">7</div>
+          <div class="l overline">Inside now</div>
+        </div>
+        <div class="stat">
+          <div class="n">12</div>
+          <div class="l overline">Expected today</div>
+        </div>
+        <div class="stat alert">
+          <div class="n">1 <i-icon name="alert-octagon" size="22"></i-icon></div>
+          <div class="l overline">Overstays</div>
+        </div>
+      </div>
+
+      <!-- FR-7.3 / FR-7.4 / BR-7: persistent, acknowledgeable, not dismissible -->
+      <div class="alertbar a-danger" role="alert">
+        <i-icon name="alert-octagon" size="22"></i-icon>
+        <div class="body">
+          <div class="title">1 visitor has overstayed</div>
+          <div class="text">Check them out to clear this alert. Acknowledging records that you are acting on it — it does not clear it.</div>
+        </div>
+        <button class="btn btn-secondary btn-sm">Acknowledge</button>
+      </div>
+
+      <!-- INSIDE — first, never collapsed (FR-2.3) -->
+      <section class="section">
+        <div class="section-head">
+          <h2>Inside</h2>
+          <span class="count-pill">7</span>
+          <span class="note">who is in the building right now</span>
+        </div>
+
+        <div class="rows">
+
+          <!-- OVERSTAY: pinned top, red, labelled, elapsed shown (FR-2.4) -->
+          <article class="row is-overstay">
+            <div class="thumb has-photo">RV</div>
+            <div class="identity">
+              <div class="name">Rahul Verma
+                <span class="badge s-overstay"><i-icon name="alert-octagon" size="14"></i-icon>Overstay</span>
+              </div>
+              <div class="meta">Product Designer · Room 2A · Interviewer S. Rao · 2 of 2 extensions used</div>
+            </div>
+            <div class="times">
+              <div class="sched">13:00 → 14:30</div>
+              <div class="delta danger">+31m overdue</div>
+            </div>
+            <div class="actions"><button class="btn btn-danger">Check out</button></div>
+          </article>
+
+          <!-- OVERDUE: amber (FR-5.6) -->
+          <article class="row is-overdue">
+            <div class="thumb has-photo">PN</div>
+            <div class="identity">
+              <div class="name">Priya Nair
+                <span class="badge s-overdue"><i-icon name="clock-alert" size="14"></i-icon>Overdue</span>
+              </div>
+              <div class="meta">Senior Engineer · Room 4B · Interviewer A. Mehta · 0 of 2 extensions used</div>
+            </div>
+            <div class="times">
+              <div class="sched">09:45 → 10:30</div>
+              <div class="delta warn">+12m overdue</div>
+            </div>
+            <div class="actions"><button class="btn btn-secondary">Check out</button></div>
+          </article>
+
+          <!-- EXTENDED: violet — inside granted time, not an alert -->
+          <article class="row is-extended">
+            <div class="thumb has-photo">SQ</div>
+            <div class="identity">
+              <div class="name">Sana Qureshi
+                <span class="badge s-extended"><i-icon name="clock-plus" size="14"></i-icon>Extended</span>
+              </div>
+              <div class="meta">Data Analyst · Room 1C · Interviewer A. Mehta ·
+                <span class="pips" aria-label="1 of 2 extensions used"><span class="pip on"></span><span class="pip"></span></span> 1 of 2
+              </div>
+            </div>
+            <div class="times">
+              <div class="sched">11:00 → 12:15</div>
+              <div class="delta ok">18m left</div>
+            </div>
+            <div class="actions"><button class="btn btn-secondary">Check out</button></div>
+          </article>
+
+          <article class="row is-checked-in">
+            <div class="thumb has-photo">DI</div>
+            <div class="identity">
+              <div class="name">Dev Iyer
+                <span class="badge s-checked-in"><i-icon name="user-check" size="14"></i-icon>Inside</span>
+              </div>
+              <div class="meta">Backend Engineer · Room 4B · Interviewer P. Shah</div>
+            </div>
+            <div class="times">
+              <div class="sched">14:00 → 15:00</div>
+              <div class="delta ok">52m left</div>
+            </div>
+            <div class="actions"><button class="btn btn-secondary">Check out</button></div>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- EXPECTED — ascending scheduled start (FR-2.1) -->
+      <section class="section">
+        <div class="section-head">
+          <h2>Expected</h2>
+          <span class="count-pill">12</span>
+          <span class="note">by scheduled start time</span>
+        </div>
+
+        <div class="rows">
+          <article class="row is-expected">
+            <div class="thumb">MR</div>
+            <div class="identity">
+              <div class="name">Meera Rao
+                <span class="badge s-expected"><i-icon name="clock" size="14"></i-icon>Expected</span>
+              </div>
+              <div class="meta">QA Engineer · Room 3A · Interviewer A. Mehta · Aadhaar ••••7412</div>
+            </div>
+            <div class="times">
+              <div class="sched">15:30 → 16:15</div>
+              <div class="delta ok">in 42m</div>
+            </div>
+            <div class="actions"><a class="btn btn-primary" href="check-in.html">Check in</a></div>
+          </article>
+
+          <!-- Grace window not yet open: reason replaces the control (FR-3.7, AC-4) -->
+          <article class="row is-expected">
+            <div class="thumb">AD</div>
+            <div class="identity">
+              <div class="name">Arjun Das
+                <span class="badge s-expected"><i-icon name="clock" size="14"></i-icon>Expected</span>
+              </div>
+              <div class="meta">Platform Engineer · Room 2A · Interviewer S. Rao · PAN ••••9087</div>
+            </div>
+            <div class="times">
+              <div class="sched">17:00 → 18:00</div>
+              <div class="delta ok">in 2h 12m</div>
+            </div>
+            <div class="actions">
+              <span class="locked">Check-in opens at <span class="mono">16:00</span>, 60 minutes before the start</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- COMPLETED -->
+      <section class="section">
+        <div class="section-head">
+          <h2>Completed</h2>
+          <span class="count-pill">4</span>
+          <button class="btn btn-ghost btn-sm" style="margin-left:auto">Collapse <i-icon name="chevron-down" size="14"></i-icon></button>
+        </div>
+
+        <div class="rows">
+          <article class="row is-checked-out is-terminal">
+            <div class="thumb has-photo">KS</div>
+            <div class="identity">
+              <div class="name">Kiran Shetty
+                <span class="badge s-checked-out"><i-icon name="logout" size="14"></i-icon>Checked out</span>
+              </div>
+              <div class="meta">Engineering Manager · Room 1C · Interviewer P. Shah</div>
+            </div>
+            <div class="times">
+              <div class="sched">09:00 → 09:45</div>
+              <div class="delta ok">42m on premises</div>
+            </div>
+            <div class="actions"></div>
+          </article>
+
+          <article class="row is-no-show is-terminal">
+            <div class="thumb">TN</div>
+            <div class="identity">
+              <div class="name">Tara Nadkarni
+                <span class="badge s-no-show"><i-icon name="user-slash" size="14"></i-icon>No show</span>
+              </div>
+              <div class="meta">SRE · Room 3A · Interviewer S. Rao</div>
+            </div>
+            <div class="times">
+              <div class="sched">08:30 → 09:30</div>
+              <div class="delta ok">—</div>
+            </div>
+            <div class="actions"></div>
+          </article>
+
+          <article class="row is-cancelled is-terminal">
+            <div class="thumb">NB</div>
+            <div class="identity">
+              <div class="name">Nikhil Bose
+                <span class="badge s-cancelled"><i-icon name="circle-slash" size="14"></i-icon>Cancelled</span>
+              </div>
+              <div class="meta">Analyst · Room 2A · Interviewer A. Mehta · cancelled 14 Dec</div>
+            </div>
+            <div class="times">
+              <div class="sched">10:00 → 11:00</div>
+              <div class="delta ok">—</div>
+            </div>
+            <div class="actions"></div>
+          </article>
+        </div>
+      </section>
+
+      <p class="dim" style="font-size:var(--p-fs-xs)">
+        Static mockup. In the product this view refreshes automatically — any change is visible within
+        30 seconds with no manual reload (FR-2.6, NFR-2.2), and scroll position, search text and the
+        pinned ordering survive each refresh.
+      </p>
+    </main>
+  </div>
+</div>
+
+<script src="mockup.js"></script>
+</body>
+</html>

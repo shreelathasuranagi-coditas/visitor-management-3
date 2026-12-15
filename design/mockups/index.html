@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gatehouse — Design mockups</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="app.css">
+<style>
+  .hero {
+    background: var(--surface-inverse); color: var(--text-inverse);
+    padding: var(--p-space-12) var(--p-space-6);
+  }
+  .hero .inner { max-width: var(--p-container-lg); margin: 0 auto; }
+  .hero h1 { font-size: var(--p-fs-4xl); font-weight: var(--p-fw-semibold); }
+  .hero p { max-width: 56ch; margin-top: var(--p-space-3); opacity: .82; }
+  .hero .pills { display: flex; gap: var(--p-space-2); flex-wrap: wrap; margin-top: var(--p-space-6); }
+  .hero .pills span {
+    border: 1px solid rgba(255,255,255,.25); border-radius: var(--p-radius-full);
+    padding: 6px 14px; font-size: var(--p-fs-2xs); font-weight: var(--p-fw-semibold);
+    letter-spacing: var(--p-ls-wide);
+  }
+  .wrap { max-width: var(--p-container-lg); margin: 0 auto; padding: var(--p-space-10) var(--p-space-6); }
+  .grid { display: grid; gap: var(--p-space-4); grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
+  .tile {
+    display: block; text-decoration: none; color: inherit;
+    background: var(--surface-raised); border: 1px solid var(--border-default);
+    border-radius: var(--radius-card); padding: var(--gap-card);
+    box-shadow: var(--shadow-card);
+    transition: transform var(--p-dur-base) var(--p-ease-out), box-shadow var(--p-dur-base) var(--p-ease-out);
+  }
+  .tile:hover { text-decoration: none; transform: translateY(-2px); box-shadow: var(--shadow-raised); }
+  .tile .k { display: flex; align-items: center; gap: var(--p-space-2); color: var(--text-tertiary); }
+  .tile h3 { font-size: var(--p-fs-lg); font-weight: var(--p-fw-semibold); margin: var(--p-space-3) 0 6px; }
+  .tile p { font-size: var(--p-fs-sm); color: var(--text-secondary); }
+  .tile .who { margin-top: var(--p-space-3); }
+  .swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: var(--p-space-2); }
+  .sw { border-radius: var(--p-radius-md); border: 1px solid; padding: var(--p-space-3); font-size: var(--p-fs-2xs); font-weight: var(--p-fw-semibold); }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="inner">
+    <div class="overline" style="color:inherit;opacity:.7">Visitor &amp; Interview Candidate Tracking System</div>
+    <h1>Gatehouse</h1>
+    <p>A design system and screen set for knowing who is in the building, why they are there,
+       and whether they have left. Derived from <code>requirement.md</code> v1.0 and the module
+       specifications — no branding was supplied (O-7), so the theme is derived from the product's
+       own semantics.</p>
+    <div class="pills">
+      <span>Responsive web, one codebase</span>
+      <span>Gate-first ergonomics</span>
+      <span>Never colour alone</span>
+      <span>Light &amp; dark</span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <div class="toolbar" style="justify-content:flex-end">
+    <span class="overline">Theme</span>
+    <div class="toggle">
+      <button data-set-theme="light" aria-pressed="false">Light</button>
+      <button data-set-theme="dark" aria-pressed="false">Dark</button>
+    </div>
+    <span class="overline" style="margin-left:var(--p-space-4)">Density</span>
+    <div class="toggle">
+      <button data-set-density="office" aria-pressed="true">Office</button>
+      <button data-set-density="gate" aria-pressed="false">Gate</button>
+    </div>
+  </div>
+
+  <h2 style="font-size:var(--p-fs-xl);margin-bottom:var(--p-space-4)">Screens</h2>
+  <div class="grid">
+
+    <a class="tile" href="styleguide.html">
+      <div class="k"><i-icon name="sliders"></i-icon><span class="overline">Foundations</span></div>
+      <h3>Style guide</h3>
+      <p>Palette, visit-state tokens with measured contrast, typography, components, both themes.</p>
+      <div class="who"><span class="chip">All roles</span></div>
+    </a>
+
+    <a class="tile" href="security-dashboard.html">
+      <div class="k"><i-icon name="shield"></i-icon><span class="overline">05</span></div>
+      <h3>Security gate dashboard</h3>
+      <p>Today's Expected / Inside / Completed, with an overstay pinned in red and an overdue row in amber.</p>
+      <div class="who"><span class="chip">Security · Admin</span></div>
+    </a>
+
+    <a class="tile" href="check-in.html">
+      <div class="k"><i-icon name="camera"></i-icon><span class="overline">06</span></div>
+      <h3>Check-in at the gate</h3>
+      <p>Verify → consent → live photo. Portrait-first, one-handed, no upload path anywhere.</p>
+      <div class="who"><span class="chip">Security · Admin</span></div>
+    </a>
+
+    <a class="tile" href="interviewer-home.html">
+      <div class="k"><i-icon name="briefcase"></i-icon><span class="overline">02 · 04</span></div>
+      <h3>Interviewer home &amp; alerts</h3>
+      <p>Own candidates only, the notification panel, and the bounded 15-minute extension.</p>
+      <div class="who"><span class="chip">Interviewer</span></div>
+    </a>
+
+    <a class="tile" href="visit-log.html">
+      <div class="k"><i-icon name="file-text"></i-icon><span class="overline">08 · 09 · 11</span></div>
+      <h3>Visit log, audit &amp; export</h3>
+      <p>Filtered history, an anonymised purged row, the immutable audit timeline and the CSV export scope.</p>
+      <div class="who"><span class="chip">Admin</span></div>
+    </a>
+
+    <a class="tile" href="sign-in.html">
+      <div class="k"><i-icon name="lock"></i-icon><span class="overline">01</span></div>
+      <h3>Sign in</h3>
+      <p>Email and password only. No self-registration, no self-service reset — by design.</p>
+      <div class="who"><span class="chip">All roles</span></div>
+    </a>
+
+  </div>
+
+  <h2 style="font-size:var(--p-fs-xl);margin:var(--p-space-10) 0 var(--p-space-4)">The state language</h2>
+  <p class="muted" style="max-width:62ch">Eight states, each a colour <em>and</em> an icon <em>and</em> a word
+     (NFR-4.4). Amber and red are reserved for <code>OVERDUE</code> and <code>OVERSTAY</code>; nothing
+     decorative may use them.</p>
+  <div class="card" style="margin-top:var(--p-space-4)">
+    <div class="chips" style="gap:var(--p-space-3)">
+      <span class="badge s-expected"><i-icon name="clock" size="14"></i-icon>Expected</span>
+      <span class="badge s-checked-in"><i-icon name="user-check" size="14"></i-icon>Inside</span>
+      <span class="badge s-extended"><i-icon name="clock-plus" size="14"></i-icon>Extended</span>
+      <span class="badge s-overdue"><i-icon name="clock-alert" size="14"></i-icon>Overdue</span>
+      <span class="badge s-overstay"><i-icon name="alert-octagon" size="14"></i-icon>Overstay</span>
+      <span class="badge s-checked-out"><i-icon name="logout" size="14"></i-icon>Checked out</span>
+      <span class="badge s-no-show"><i-icon name="user-slash" size="14"></i-icon>No show</span>
+      <span class="badge s-cancelled"><i-icon name="circle-slash" size="14"></i-icon>Cancelled</span>
+    </div>
+  </div>
+
+  <h2 style="font-size:var(--p-fs-xl);margin:var(--p-space-10) 0 var(--p-space-4)">Documents</h2>
+  <div class="grid">
+    <a class="tile" href="../design-system.md"><h3>design-system.md</h3><p>Theme rationale, colour, type, space, motion, accessibility commitments.</p></a>
+    <a class="tile" href="../components.md"><h3>components.md</h3><p>Component inventory with anatomy, states and requirement mapping.</p></a>
+    <a class="tile" href="../screens/00-screen-inventory.md"><h3>screens/</h3><p>One document per screen: layout, states, behaviour, acceptance mapping.</p></a>
+    <a class="tile" href="../tokens.css"><h3>tokens.css / tokens.json</h3><p>The implementable token layer — light, dark, office and gate densities.</p></a>
+  </div>
+
+  <p class="dim" style="margin-top:var(--p-space-10);font-size:var(--p-fs-xs)">
+    Static mockups. Nothing here is wired to the API; interactions are illustrative only.
+  </p>
+</div>
+
+<script src="mockup.js"></script>
+</body>
+</html>

@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Visit log — Gatehouse</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="app.css">
+<style>
+  .split { display: grid; grid-template-columns: minmax(0,1fr) 420px; gap: var(--p-space-6); align-items: start; }
+  @media (max-width: 1200px) { .split { grid-template-columns: minmax(0,1fr); } }
+  .drawer {
+    background: var(--surface-overlay); border: 1px solid var(--border-default);
+    border-radius: var(--radius-card); box-shadow: var(--shadow-overlay);
+    position: sticky; top: 88px; overflow: hidden;
+  }
+  .drawer .head { display:flex; align-items:flex-start; gap: var(--p-space-3); padding: var(--p-space-4); border-bottom: 1px solid var(--border-subtle); }
+  .drawer .pad { padding: var(--p-space-4); }
+  .drawer .sec { border-top: 1px solid var(--border-subtle); padding: var(--p-space-4); }
+  .thumb.lg { width: 56px; height: 56px; font-size: var(--p-fs-md); }
+  .lockline { display:flex; gap: var(--p-space-2); align-items:flex-start; font-size: var(--p-fs-2xs); color: var(--text-tertiary); margin-top: var(--p-space-3); }
+</style>
+</head>
+<body class="role-stripe-admin">
+
+<div class="shell">
+  <header class="appbar">
+    <a class="brand" href="index.html"><i-icon name="sliders" size="22"></i-icon> Gatehouse</a>
+    <span class="context">Visit log · all interviewers</span>
+    <span class="spacer"></span>
+    <div class="toggle">
+      <button data-set-theme="light" aria-pressed="false" title="Light"><i-icon name="sun" size="14"></i-icon></button>
+      <button data-set-theme="dark" aria-pressed="false" title="Dark"><i-icon name="moon" size="14"></i-icon></button>
+    </div>
+    <button class="btn btn-ghost btn-icon bell" aria-label="No unread alerts"><i-icon name="bell"></i-icon></button>
+    <button class="user"><span class="av">PS</span> P. Shah · Admin <i-icon name="chevron-down" size="14"></i-icon></button>
+  </header>
+
+  <div class="layout">
+    <aside class="rail">
+      <div class="overline group-label">Operations</div>
+      <nav>
+        <a href="security-dashboard.html"><i-icon name="shield"></i-icon> Gate</a>
+        <a href="#"><i-icon name="users"></i-icon> Registrations</a>
+        <a href="#" aria-current="page"><i-icon name="file-text"></i-icon> Visit log</a>
+        <a href="#"><i-icon name="users"></i-icon> Users</a>
+        <a href="#"><i-icon name="eraser"></i-icon> Retention</a>
+      </nav>
+    </aside>
+
+    <main>
+      <div class="page-head">
+        <div>
+          <h1>Visit log</h1>
+          <div class="sub">Who was in the building, on any date</div>
+        </div>
+        <button class="btn btn-primary"><i-icon name="download" size="18"></i-icon> Export CSV</button>
+      </div>
+
+      <!-- Filter bar — this exact set is the export scope (FR-9.5) -->
+      <div class="toolbar">
+        <button class="btn btn-secondary btn-sm"><i-icon name="calendar" size="16"></i-icon> 01 Dec – 15 Dec <i-icon name="chevron-down" size="14"></i-icon></button>
+        <button class="btn btn-secondary btn-sm"><i-icon name="filter" size="16"></i-icon> State <i-icon name="chevron-down" size="14"></i-icon></button>
+        <button class="btn btn-secondary btn-sm"><i-icon name="users" size="16"></i-icon> Interviewer <i-icon name="chevron-down" size="14"></i-icon></button>
+        <div class="search" style="margin-left:auto">
+          <i-icon name="search" size="16"></i-icon>
+          <input type="search" placeholder="Candidate name or mobile" aria-label="Search the visit log">
+        </div>
+      </div>
+
+      <div class="chips" style="margin-bottom:var(--p-space-4)">
+        <span class="chip">01 Dec – 15 Dec <button aria-label="Remove date filter"><i-icon name="x" size="12"></i-icon></button></span>
+        <span class="chip">Checked out <button aria-label="Remove state filter"><i-icon name="x" size="12"></i-icon></button></span>
+        <span class="chip">A. Mehta <button aria-label="Remove interviewer filter"><i-icon name="x" size="12"></i-icon></button></span>
+        <button class="btn btn-ghost btn-sm">Clear all</button>
+        <span class="muted" style="margin-left:auto;font-size:var(--p-fs-xs)" aria-live="polite">38 visits</span>
+      </div>
+
+      <div class="split">
+        <div>
+          <div class="table-wrap">
+            <table>
+              <caption class="sr-only">Visits between 1 and 15 December, checked out, registered by A. Mehta</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Photo</th>
+                  <th scope="col">Candidate</th>
+                  <th scope="col">Interviewer</th>
+                  <th scope="col">Scheduled</th>
+                  <th scope="col">Actual</th>
+                  <th scope="col">Ext.</th>
+                  <th scope="col">State</th>
+                  <th scope="col">On premises</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><span class="thumb has-photo" style="width:32px;height:32px;font-size:11px">PN</span></td>
+                  <td><strong>Priya Nair</strong><div class="dim" style="font-size:var(--p-fs-2xs)">Senior Engineer · Room 4B</div></td>
+                  <td>A. Mehta</td>
+                  <td class="num">09:45<br>→ 10:30</td>
+                  <td class="num">09:52<br>→ 11:04</td>
+                  <td class="num">1</td>
+                  <td><span class="badge s-checked-out"><i-icon name="logout" size="14"></i-icon>Checked out</span></td>
+                  <td class="num">1h 12m</td>
+                </tr>
+
+                <!-- Purged / anonymised row (FR-10.2, AC-13) -->
+                <tr>
+                  <td><span class="thumb purged" style="width:32px;height:32px"><i-icon name="eraser" size="16"></i-icon></span></td>
+                  <td><span class="identity"><span class="purged-name">Candidate data purged</span></span>
+                      <div class="dim" style="font-size:var(--p-fs-2xs)">Removed after 90 days · Room 1C</div></td>
+                  <td>A. Mehta</td>
+                  <td class="num">10:00<br>→ 11:00</td>
+                  <td class="num">10:03<br>→ 10:58</td>
+                  <td class="num">0</td>
+                  <td><span class="badge s-checked-out"><i-icon name="logout" size="14"></i-icon>Checked out</span></td>
+                  <td class="num">55m</td>
+                </tr>
+
+                <tr>
+                  <td><span class="thumb" style="width:32px;height:32px;font-size:11px">MR</span></td>
+                  <td><strong>Meera Rao</strong><div class="dim" style="font-size:var(--p-fs-2xs)">QA Engineer · Room 3A</div></td>
+                  <td>A. Mehta</td>
+                  <td class="num">15:30<br>→ 16:15</td>
+                  <td class="num na">—</td>
+                  <td class="num">0</td>
+                  <td><span class="badge s-no-show"><i-icon name="user-slash" size="14"></i-icon>No show</span></td>
+                  <td class="num na">—<span class="sr-only">not applicable</span></td>
+                </tr>
+
+                <tr>
+                  <td><span class="thumb has-photo" style="width:32px;height:32px;font-size:11px">RV</span></td>
+                  <td><strong>Rahul Verma</strong><div class="dim" style="font-size:var(--p-fs-2xs)">Product Designer · Room 2A</div></td>
+                  <td>S. Rao</td>
+                  <td class="num">13:00<br>→ 14:00</td>
+                  <td class="num">13:04<br>→ —</td>
+                  <td class="num">2</td>
+                  <td><span class="badge s-overstay"><i-icon name="alert-octagon" size="14"></i-icon>Overstay</span></td>
+                  <td class="num na">—</td>
+                </tr>
+
+                <tr>
+                  <td><span class="thumb" style="width:32px;height:32px;font-size:11px">NB</span></td>
+                  <td><strong>Nikhil Bose</strong><div class="dim" style="font-size:var(--p-fs-2xs)">Analyst · Room 2A</div></td>
+                  <td>A. Mehta</td>
+                  <td class="num">10:00<br>→ 11:00</td>
+                  <td class="num na">—</td>
+                  <td class="num">0</td>
+                  <td><span class="badge s-cancelled"><i-icon name="circle-slash" size="14"></i-icon>Cancelled</span></td>
+                  <td class="num na">—</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p class="dim" style="font-size:var(--p-fs-xs);margin-top:var(--p-space-3)">
+            Nothing in this view writes. There is no edit, delete or state override for any role
+            (visit-log §6). An empty cell is an em-dash — never a zero.
+          </p>
+
+          <!-- Export scope panel -->
+          <div class="card" style="margin-top:var(--p-space-6);max-width:520px">
+            <h2 style="font-size:var(--p-fs-lg);margin-bottom:var(--p-space-3)">Export visit log</h2>
+            <p class="muted" style="font-size:var(--p-fs-sm)">You're exporting <strong>38 visits</strong> — exactly the filters above.</p>
+            <dl class="dl" style="margin:var(--p-space-4) 0">
+              <div><dt>Date range</dt><dd class="mono">01 Dec – 15 Dec</dd></div>
+              <div><dt>State</dt><dd>Checked out</dd></div>
+              <div><dt>Interviewer</dt><dd>A. Mehta</dd></div>
+              <div><dt>Search</dt><dd class="dim">—</dd></div>
+            </dl>
+            <div class="alertbar a-info" style="margin-bottom:var(--p-space-4)">
+              <i-icon name="info" size="20"></i-icon>
+              <div class="body"><div class="text">
+                The file contains visit and timing data. It does <strong>not</strong> include photographs
+                or ID proof digits. 4 of these visits are older than 90 days and export with candidate
+                columns blank.
+              </div></div>
+            </div>
+            <div style="display:flex;justify-content:flex-end;gap:var(--p-space-3)">
+              <button class="btn btn-secondary">Cancel</button>
+              <button class="btn btn-primary"><i-icon name="download" size="18"></i-icon> Download CSV</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Visit detail drawer + audit timeline -->
+        <aside class="drawer" aria-label="Visit detail">
+          <div class="head">
+            <span class="thumb has-photo lg">RV</span>
+            <div style="flex:1;min-width:0">
+              <div style="font-size:var(--p-fs-lg);font-weight:var(--p-fw-semibold)">Rahul Verma</div>
+              <div class="muted" style="font-size:var(--p-fs-xs)">Product Designer</div>
+              <div style="margin-top:6px"><span class="badge s-overstay"><i-icon name="alert-octagon" size="14"></i-icon>Overstay</span></div>
+            </div>
+            <button class="btn btn-ghost btn-icon" aria-label="Close"><i-icon name="x"></i-icon></button>
+          </div>
+
+          <div class="pad">
+            <dl class="dl">
+              <div><dt>ID proof</dt><dd>PAN <span class="mono">••••9087</span></dd></div>
+              <div><dt>Interviewer</dt><dd>S. Rao</dd></div>
+              <div><dt>Location</dt><dd>Room 2A</dd></div>
+              <div><dt>Scheduled</dt><dd class="mono">13:00 → 14:00</dd></div>
+              <div><dt>Effective end</dt><dd class="mono">14:30</dd></div>
+              <div><dt>Checked in</dt><dd class="mono">13:04</dd></div>
+              <div><dt>Checked out</dt><dd class="dim">—</dd></div>
+              <div><dt>Extensions</dt><dd><span class="pips"><span class="pip on"></span><span class="pip on"></span></span> 2 of 2</dd></div>
+            </dl>
+          </div>
+
+          <div class="sec">
+            <div class="section-head" style="margin-bottom:var(--p-space-4)">
+              <h2 style="font-size:var(--p-fs-md)">Audit trail</h2>
+              <span class="chip">Admin only</span>
+            </div>
+
+            <ol class="timeline">
+              <li>
+                <div class="ev">Registered</div>
+                <div class="by">S. Rao · Interviewer · <span class="mono">12 Dec 16:20</span></div>
+                <div class="tr">— <i-icon name="chevron-down" size="12" style="transform:rotate(-90deg)"></i-icon>
+                  <span class="badge s-expected"><i-icon name="clock" size="12"></i-icon>Expected</span></div>
+              </li>
+              <li>
+                <div class="ev">Checked in</div>
+                <div class="by">R. Kumar · Security · <span class="mono">15 Dec 13:04</span></div>
+                <div class="tr"><span class="badge s-expected"><i-icon name="clock" size="12"></i-icon>Expected</span>
+                  <i-icon name="chevron-down" size="12" style="transform:rotate(-90deg)"></i-icon>
+                  <span class="badge s-checked-in"><i-icon name="user-check" size="12"></i-icon>Inside</span></div>
+              </li>
+              <li class="system">
+                <div class="ev">Marked overdue</div>
+                <div class="by">System · <span class="mono">15 Dec 14:00</span></div>
+                <div class="tr"><span class="badge s-checked-in"><i-icon name="user-check" size="12"></i-icon>Inside</span>
+                  <i-icon name="chevron-down" size="12" style="transform:rotate(-90deg)"></i-icon>
+                  <span class="badge s-overdue"><i-icon name="clock-alert" size="12"></i-icon>Overdue</span></div>
+              </li>
+              <li>
+                <div class="ev">Extension granted · +15 min</div>
+                <div class="by">S. Rao · Interviewer · <span class="mono">15 Dec 14:02</span></div>
+                <div class="tr"><span class="badge s-overdue"><i-icon name="clock-alert" size="12"></i-icon>Overdue</span>
+                  <i-icon name="chevron-down" size="12" style="transform:rotate(-90deg)"></i-icon>
+                  <span class="badge s-extended"><i-icon name="clock-plus" size="12"></i-icon>Extended</span></div>
+              </li>
+              <li>
+                <div class="ev">Extension granted · +15 min</div>
+                <div class="by">S. Rao · Interviewer · <span class="mono">15 Dec 14:17</span></div>
+                <div class="tr">2 of 2 used</div>
+              </li>
+              <li class="system">
+                <div class="ev">Marked overstay</div>
+                <div class="by">System · <span class="mono">15 Dec 14:30</span></div>
+                <div class="tr"><span class="badge s-extended"><i-icon name="clock-plus" size="12"></i-icon>Extended</span>
+                  <i-icon name="chevron-down" size="12" style="transform:rotate(-90deg)"></i-icon>
+                  <span class="badge s-overstay"><i-icon name="alert-octagon" size="12"></i-icon>Overstay</span></div>
+              </li>
+              <li>
+                <div class="ev">Overstay acknowledged</div>
+                <div class="by">R. Kumar · Security · <span class="mono">15 Dec 14:34</span></div>
+                <div class="tr">No state change — only check-out clears the alert</div>
+              </li>
+            </ol>
+
+            <div class="lockline">
+              <i-icon name="lock" size="14"></i-icon>
+              Audit records cannot be edited or deleted by any role, including Admin (FR-9.4, BR-11).
+            </div>
+          </div>
+        </aside>
+      </div>
+    </main>
+  </div>
+</div>
+
+<script src="mockup.js"></script>
+</body>
+</html>

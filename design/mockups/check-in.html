@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Check in — Gatehouse</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="app.css">
+<style>
+  .gate-wrap { max-width: var(--p-container-lg); margin: 0 auto; padding: var(--p-space-6); }
+  .phones { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: var(--p-space-6); align-items: start; }
+  .phone {
+    background: var(--surface-raised); border: 1px solid var(--border-default);
+    border-radius: var(--p-radius-xl); box-shadow: var(--shadow-overlay);
+    overflow: hidden; max-width: 380px; margin: 0 auto; width: 100%;
+  }
+  .phone header {
+    display: flex; align-items: center; gap: var(--p-space-3);
+    padding: var(--p-space-3) var(--p-space-4);
+    border-bottom: 1px solid var(--border-default);
+  }
+  .phone header .t { font-weight: var(--p-fw-semibold); }
+  .phone header .step { margin-left: auto; font-size: var(--p-fs-2xs); color: var(--text-tertiary); font-family: var(--font-numeric); }
+  .phone .stepper { padding: var(--p-space-3) var(--p-space-4); border-bottom: 1px solid var(--border-subtle); }
+  .phone .pad { padding: var(--p-space-5) var(--p-space-4); }
+  .phone .foot {
+    padding: var(--p-space-4); border-top: 1px solid var(--border-subtle);
+    background: var(--surface-raised);
+  }
+  .cap { font-size: var(--p-fs-2xs); color: var(--text-tertiary); text-align: center; margin-top: var(--p-space-2); }
+  .screen-label { text-align: center; margin-bottom: var(--p-space-3); }
+  .big-name { font-size: var(--p-fs-2xl); font-weight: var(--p-fw-semibold); letter-spacing: var(--p-ls-tight); }
+</style>
+</head>
+<body class="role-stripe-security">
+
+<header class="appbar">
+  <a class="brand" href="index.html"><i-icon name="shield" size="22"></i-icon> Gatehouse</a>
+  <span class="context">Check-in flow · gate density, portrait</span>
+  <span class="spacer"></span>
+  <div class="toggle">
+    <button data-set-theme="light" aria-pressed="false" title="Light"><i-icon name="sun" size="14"></i-icon></button>
+    <button data-set-theme="dark" aria-pressed="false" title="Dark"><i-icon name="moon" size="14"></i-icon></button>
+  </div>
+  <a class="btn btn-ghost btn-sm" href="security-dashboard.html"><i-icon name="arrow-left" size="16"></i-icon> Back to the gate</a>
+</header>
+
+<div class="gate-wrap">
+  <div class="page-head">
+    <div>
+      <h1>Check in</h1>
+      <div class="sub">Three steps, none skippable. Under 60 seconds, one hand, no training (NFR-4.3).
+        All four states below are shown side by side — in use, one screen at a time.</div>
+    </div>
+  </div>
+
+  <div class="phones">
+
+    <!-- STEP 1 — VERIFY -->
+    <div>
+      <div class="screen-label overline">Step 1 — Verify (FR-3.2)</div>
+      <div class="phone">
+        <header>
+          <i-icon name="arrow-left"></i-icon>
+          <span class="t">Check in</span>
+          <span class="step">Step 1 of 3</span>
+        </header>
+        <div class="stepper">
+          <span class="dot now"></span><span class="bar"></span>
+          <span class="dot"></span><span class="bar"></span>
+          <span class="dot"></span>
+          <span class="overline" style="margin-left:var(--p-space-2)">Verify</span>
+        </div>
+        <div class="pad">
+          <div class="big-name">Meera Rao</div>
+          <div class="muted" style="font-size:var(--p-fs-sm);margin-bottom:var(--p-space-5)">QA Engineer</div>
+
+          <dl class="dl" style="grid-template-columns:1fr">
+            <div><dt>ID proof</dt><dd>Aadhaar <span class="mono">••••7412</span></dd></div>
+            <div><dt>Interviewer</dt><dd>A. Mehta</dd></div>
+            <div><dt>Location</dt><dd>Room 3A</dd></div>
+            <div><dt>Scheduled</dt><dd class="mono">15:30 → 16:15</dd></div>
+          </dl>
+
+          <div class="alertbar a-info" style="margin-top:var(--p-space-5);margin-bottom:0">
+            <i-icon name="info" size="18"></i-icon>
+            <div class="body">
+              <div class="text">Check the person in front of you against these details and their physical ID.
+                Only the last 4 digits are stored, and the system does not match identities for you.</div>
+            </div>
+          </div>
+        </div>
+        <div class="foot">
+          <button class="btn btn-primary btn-lg btn-block">Details match</button>
+          <div class="cap">Primary action sits in the thumb zone</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 2 — CONSENT -->
+    <div>
+      <div class="screen-label overline">Step 2 — Consent (FR-10.3, O-4)</div>
+      <div class="phone">
+        <header>
+          <i-icon name="arrow-left"></i-icon>
+          <span class="t">Check in</span>
+          <span class="step">Step 2 of 3</span>
+        </header>
+        <div class="stepper">
+          <span class="dot done"></span><span class="bar done"></span>
+          <span class="dot now"></span><span class="bar"></span>
+          <span class="dot"></span>
+          <span class="overline" style="margin-left:var(--p-space-2)">Consent</span>
+        </div>
+        <div class="pad">
+          <div style="display:flex;align-items:center;gap:var(--p-space-2);margin-bottom:var(--p-space-3)">
+            <i-icon name="lock" size="18"></i-icon>
+            <strong>Privacy notice</strong>
+          </div>
+          <div class="notice">
+            <p><em>Placeholder copy — the approved wording is configuration, pending legal and HR sign-off (O-4).</em></p>
+            <p>We are taking your photograph for building security. It is stored securely, is visible
+               only to authorised staff, and is permanently deleted 90 days after your visit.</p>
+            <p>Your name, contact details and the last four digits of your ID are deleted on the same
+               schedule. An anonymous record of the visit times is kept.</p>
+          </div>
+
+          <div class="checkline">
+            <input type="checkbox" id="consent">
+            <label for="consent">I have shown this notice to the candidate.</label>
+          </div>
+        </div>
+        <div class="foot">
+          <button class="btn btn-primary btn-lg btn-block" disabled>Continue to photo</button>
+          <div class="cap">Disabled until the notice is confirmed</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 3 — PHOTO -->
+    <div>
+      <div class="screen-label overline">Step 3 — Live photo (FR-3.3–FR-3.6)</div>
+      <div class="phone">
+        <header>
+          <i-icon name="arrow-left"></i-icon>
+          <span class="t">Check in</span>
+          <span class="step">Step 3 of 3</span>
+        </header>
+        <div class="stepper">
+          <span class="dot done"></span><span class="bar done"></span>
+          <span class="dot done"></span><span class="bar done"></span>
+          <span class="dot now"></span>
+          <span class="overline" style="margin-left:var(--p-space-2)">Photo</span>
+        </div>
+        <div class="pad">
+          <div class="camera">
+            <div class="guide"></div>
+            <span style="font-size:var(--p-fs-2xs)">live camera preview</span>
+          </div>
+          <div style="display:flex;justify-content:center;margin-top:var(--p-space-5)">
+            <button class="capture" aria-label="Take the photo"><i-icon name="camera" size="28"></i-icon></button>
+          </div>
+          <div class="cap">Take the photo at the gate. There is no option to upload an existing image.</div>
+        </div>
+        <div class="foot">
+          <div style="display:flex;gap:var(--p-space-3)">
+            <button class="btn btn-secondary btn-lg" style="flex:1"><i-icon name="rotate-ccw" size="18"></i-icon> Retake</button>
+            <button class="btn btn-primary btn-lg" style="flex:2" disabled>Check in</button>
+          </div>
+          <div class="cap">A photograph is required to check in (FR-3.6, AC-2)</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ERROR STATE -->
+    <div>
+      <div class="screen-label overline">Camera unavailable (NFR-1.3)</div>
+      <div class="phone">
+        <header>
+          <i-icon name="arrow-left"></i-icon>
+          <span class="t">Check in</span>
+          <span class="step">Step 3 of 3</span>
+        </header>
+        <div class="stepper">
+          <span class="dot done"></span><span class="bar done"></span>
+          <span class="dot done"></span><span class="bar done"></span>
+          <span class="dot now"></span>
+          <span class="overline" style="margin-left:var(--p-space-2)">Photo</span>
+        </div>
+        <div class="pad">
+          <div class="alertbar a-danger" style="margin-bottom:var(--p-space-4)">
+            <i-icon name="camera" size="22"></i-icon>
+            <div class="body">
+              <div class="title">Can't use the camera</div>
+              <div class="text">This browser isn't allowed to use the camera. Open the site permissions,
+                allow camera access, then reload.</div>
+            </div>
+          </div>
+          <p class="muted" style="font-size:var(--p-fs-sm)">
+            A photograph is required, so this visitor can't be checked in until the camera works.
+            They stay on the expected list — nothing has been recorded.
+          </p>
+          <p class="dim" style="font-size:var(--p-fs-xs)">
+            If the system itself is unreachable, use the paper register at the gate (NFR-4.2).
+          </p>
+        </div>
+        <div class="foot">
+          <div style="display:flex;gap:var(--p-space-3)">
+            <button class="btn btn-secondary btn-lg" style="flex:1">Back to the gate list</button>
+            <button class="btn btn-primary btn-lg" style="flex:1">Try again</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="card" style="margin-top:var(--p-space-8)">
+    <h2 style="font-size:var(--p-fs-lg);margin-bottom:var(--p-space-3)">Blocking messages this flow must be able to show</h2>
+    <div style="display:grid;gap:var(--p-space-3)">
+      <div class="alertbar a-warning" style="margin:0">
+        <i-icon name="clock" size="20"></i-icon>
+        <div class="body"><div class="title">Too early</div>
+          <div class="text">Check-in opens at <span class="mono">16:00</span>, 60 minutes before the scheduled start of <span class="mono">17:00</span>. (FR-3.7, AC-4)</div></div>
+      </div>
+      <div class="alertbar a-warning" style="margin:0">
+        <i-icon name="calendar" size="20"></i-icon>
+        <div class="body"><div class="title">Check-in closed for Mon 15 Dec</div>
+          <div class="text">The window runs to end of day on the interview date. The boundary comes from the configured end-of-day definition (O-5).</div></div>
+      </div>
+      <div class="alertbar a-info" style="margin:0">
+        <i-icon name="user-check" size="20"></i-icon>
+        <div class="body"><div class="title">Already inside</div>
+          <div class="text">Meera Rao was checked in at <span class="mono">15:28</span>. Check-in is only possible from the expected state (FR-3.8).</div></div>
+      </div>
+      <div class="alertbar a-danger" style="margin:0;box-shadow:none">
+        <i-icon name="alert-octagon" size="20"></i-icon>
+        <div class="body"><div class="title">A photograph is required</div>
+          <div class="text">Check-in can't be completed without a photo taken at the gate. (FR-3.6, BR-2, AC-2)</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="mockup.js"></script>
+</body>
+</html>

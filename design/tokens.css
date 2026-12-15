@@ -1,0 +1,585 @@
+/* ===========================================================================
+   Gatehouse Design Tokens — Visitor & Interview Candidate Tracking System
+   Derived from requirement.md v1.0 (O-7: no branding supplied).
+
+   Layer 1  Primitives  — raw values. Never used directly in components.
+   Layer 2  Semantic    — role-named aliases. Components use ONLY these.
+   Layer 3  Component   — per-component decisions built from semantics.
+
+   Themes:   :root (light)  |  [data-theme="dark"]  |  prefers-color-scheme
+   Density:  [data-density="office"] (default)  |  [data-density="gate"]
+   =========================================================================== */
+
+/* ---------------------------------------------------------------------------
+   LAYER 1 — PRIMITIVES
+   --------------------------------------------------------------------------- */
+:root {
+  /* Neutral ramp — cool slate. The whole product sits on this. */
+  --p-n-0:    #ffffff;
+  --p-n-25:   #fafbfc;
+  --p-n-50:   #f4f6f9;
+  --p-n-100:  #e8ecf2;
+  --p-n-200:  #d5dbe5;
+  --p-n-300:  #b6c0ce;
+  --p-n-400:  #8a95a6;
+  --p-n-500:  #667084;
+  --p-n-600:  #4b5467;
+  --p-n-700:  #363e4e;
+  --p-n-800:  #232a38;
+  --p-n-900:  #141a25;
+  --p-n-950:  #0b0f17;
+
+  /* Brand — "Sentinel Blue". Deliberately not amber/red/green: those are
+     reserved for visit state so status can never be confused with chrome. */
+  --p-brand-50:   #eef3ff;
+  --p-brand-100:  #dee8ff;
+  --p-brand-200:  #c2d3ff;
+  --p-brand-300:  #96b2ff;
+  --p-brand-400:  #6389fb;
+  --p-brand-500:  #3d63ec;
+  --p-brand-600:  #2a47d4;
+  --p-brand-700:  #2439ab;
+  --p-brand-800:  #223386;
+  --p-brand-900:  #1f2e6b;
+
+  /* Status hues */
+  --p-teal-50:    #e7f6f0;   /* INSIDE / CHECKED_IN */
+  --p-teal-100:   #c9ebdd;
+  --p-teal-200:   #aedfce;
+  --p-teal-500:   #0f9d73;
+  --p-teal-600:   #0a7d5b;
+  --p-teal-700:   #0a6e51;
+  --p-teal-800:   #07563f;
+
+  --p-violet-50:  #f2edfe;   /* EXTENDED */
+  --p-violet-100: #e6dcfd;
+  --p-violet-200: #d8cbfa;
+  --p-violet-500: #8b5cf6;
+  --p-violet-600: #7c3aed;
+  --p-violet-700: #6d28d9;
+  --p-violet-800: #5b21b6;
+
+  --p-amber-50:   #fef3e2;   /* OVERDUE */
+  --p-amber-100:  #fde6c4;
+  --p-amber-200:  #f7d4a1;
+  --p-amber-500:  #e8900c;
+  --p-amber-600:  #c2730a;
+  --p-amber-700:  #9a5b06;
+  --p-amber-800:  #7a4705;
+
+  --p-red-50:     #fdecea;   /* OVERSTAY */
+  --p-red-100:    #fbd9d5;
+  --p-red-200:    #f7bdb7;
+  --p-red-500:    #ef4444;
+  --p-red-600:    #dc2626;
+  --p-red-700:    #b3201c;
+  --p-red-800:    #8f1a17;
+
+  --p-cyan-50:    #e6f3f8;   /* CHECKED_OUT — closed, calm, not "success green" */
+  --p-cyan-100:   #cfe8f2;
+  --p-cyan-200:   #b6dcea;
+  --p-cyan-600:   #1a7fa3;
+  --p-cyan-700:   #15607a;
+  --p-cyan-800:   #114e63;
+
+  /* Typography primitives */
+  --p-font-sans: "Inter", "Segoe UI Variable Text", "Segoe UI", system-ui,
+                 -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --p-font-mono: "JetBrains Mono", ui-monospace, "Cascadia Mono", "SF Mono",
+                 Menlo, Consolas, monospace;
+
+  --p-fs-3xs: 0.6875rem;  /* 11px — micro-labels only */
+  --p-fs-2xs: 0.75rem;    /* 12px */
+  --p-fs-xs:  0.8125rem;  /* 13px */
+  --p-fs-sm:  0.875rem;   /* 14px */
+  --p-fs-md:  1rem;       /* 16px — body */
+  --p-fs-lg:  1.125rem;   /* 18px */
+  --p-fs-xl:  1.25rem;    /* 20px */
+  --p-fs-2xl: 1.5rem;     /* 24px */
+  --p-fs-3xl: 1.875rem;   /* 30px */
+  --p-fs-4xl: 2.25rem;    /* 36px */
+
+  --p-fw-regular:  400;
+  --p-fw-medium:   500;
+  --p-fw-semibold: 600;
+  --p-fw-bold:     700;
+
+  --p-lh-tight:   1.2;
+  --p-lh-snug:    1.35;
+  --p-lh-normal:  1.55;
+  --p-lh-relaxed: 1.7;
+
+  --p-ls-tight:  -0.015em;
+  --p-ls-normal:  0;
+  --p-ls-wide:    0.04em;
+  --p-ls-caps:    0.08em;
+
+  /* Space — 4px base */
+  --p-space-0:  0;
+  --p-space-1:  0.25rem;   /*  4 */
+  --p-space-2:  0.5rem;    /*  8 */
+  --p-space-3:  0.75rem;   /* 12 */
+  --p-space-4:  1rem;      /* 16 */
+  --p-space-5:  1.25rem;   /* 20 */
+  --p-space-6:  1.5rem;    /* 24 */
+  --p-space-8:  2rem;      /* 32 */
+  --p-space-10: 2.5rem;    /* 40 */
+  --p-space-12: 3rem;      /* 48 */
+  --p-space-16: 4rem;      /* 64 */
+
+  /* Radii */
+  --p-radius-xs:   4px;
+  --p-radius-sm:   6px;
+  --p-radius-md:   10px;
+  --p-radius-lg:   14px;
+  --p-radius-xl:   20px;
+  --p-radius-full: 999px;
+
+  /* Elevation — low-spread, cool-tinted; the product is a working tool, not a toy */
+  --p-shadow-0: none;
+  --p-shadow-1: 0 1px 2px rgba(20, 26, 37, 0.06), 0 1px 1px rgba(20, 26, 37, 0.04);
+  --p-shadow-2: 0 2px 4px rgba(20, 26, 37, 0.06), 0 4px 12px rgba(20, 26, 37, 0.06);
+  --p-shadow-3: 0 8px 24px rgba(20, 26, 37, 0.10), 0 2px 6px rgba(20, 26, 37, 0.06);
+  --p-shadow-4: 0 20px 48px rgba(20, 26, 37, 0.18), 0 4px 12px rgba(20, 26, 37, 0.08);
+
+  /* Motion */
+  --p-dur-instant: 90ms;
+  --p-dur-fast:    140ms;
+  --p-dur-base:    200ms;
+  --p-dur-slow:    320ms;
+  --p-ease-out:    cubic-bezier(0.22, 1, 0.36, 1);
+  --p-ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+
+  /* Layout */
+  --p-container-sm: 40rem;
+  --p-container-md: 56rem;
+  --p-container-lg: 76rem;
+  --p-container-xl: 92rem;
+  --p-z-base: 0;
+  --p-z-sticky: 100;
+  --p-z-header: 200;
+  --p-z-drawer: 300;
+  --p-z-modal: 400;
+  --p-z-toast: 500;
+}
+
+/* ---------------------------------------------------------------------------
+   LAYER 2 — SEMANTIC (light theme)
+   --------------------------------------------------------------------------- */
+:root {
+  color-scheme: light;
+
+  /* Surfaces */
+  --surface-canvas:      var(--p-n-50);   /* page background */
+  --surface-raised:      var(--p-n-0);    /* cards, panels, rows */
+  --surface-sunken:      var(--p-n-100);  /* wells, table headers, empty slots */
+  --surface-overlay:     var(--p-n-0);    /* modals, drawers, popovers */
+  --surface-inverse:     var(--p-n-900);
+  --surface-scrim:       rgba(11, 15, 23, 0.52);
+  --surface-hover:       var(--p-n-50);
+  --surface-active:      var(--p-n-100);
+  --surface-selected:    var(--p-brand-50);
+
+  /* Text */
+  --text-primary:    var(--p-n-900);
+  --text-secondary:  var(--p-n-600);
+  --text-tertiary:   var(--p-n-500);
+  --text-disabled:   var(--p-n-400);
+  --text-inverse:    var(--p-n-0);
+  --text-link:       var(--p-brand-700);
+  --text-brand:      var(--p-brand-700);
+
+  /* Borders */
+  --border-subtle:   var(--p-n-100);
+  --border-default:  var(--p-n-200);
+  --border-strong:   var(--p-n-300);
+  --border-inverse:  var(--p-n-700);
+
+  /* Brand / interactive */
+  --accent-base:        var(--p-brand-600);
+  --accent-hover:       var(--p-brand-700);
+  --accent-active:      var(--p-brand-800);
+  --accent-subtle-bg:   var(--p-brand-50);
+  --accent-subtle-fg:   var(--p-brand-700);
+  --accent-on-accent:   var(--p-n-0);
+  --accent-ring:        var(--p-brand-500);   /* 4.6:1 on canvas — ring must clear 3:1 */
+
+  /* Focus — one ring, everywhere, never removed */
+  --focus-ring-color:  var(--accent-ring);
+  --focus-ring-width:  2px;
+  --focus-ring-offset: 2px;
+  --focus-ring: 0 0 0 var(--focus-ring-offset) var(--surface-raised),
+                0 0 0 calc(var(--focus-ring-offset) + var(--focus-ring-width)) var(--focus-ring-color);
+
+  /* ---- Visit state tokens -------------------------------------------------
+     One triple per state in requirement.md §4.1. Every state ALSO carries an
+     icon and a text label in the UI (NFR-4.4) — colour is never the signal. */
+
+  --state-expected-fg:      var(--p-n-700);
+  --state-expected-bg:      var(--p-n-50);
+  --state-expected-border:  var(--p-n-200);
+  --state-expected-accent:  var(--p-n-400);
+
+  --state-checked-in-fg:      var(--p-teal-700);
+  --state-checked-in-bg:      var(--p-teal-50);
+  --state-checked-in-border:  var(--p-teal-200);
+  --state-checked-in-accent:  var(--p-teal-600);
+
+  --state-extended-fg:      var(--p-violet-700);
+  --state-extended-bg:      var(--p-violet-50);
+  --state-extended-border:  var(--p-violet-200);
+  --state-extended-accent:  var(--p-violet-600);
+
+  --state-overdue-fg:      var(--p-amber-700);
+  --state-overdue-bg:      var(--p-amber-50);
+  --state-overdue-border:  var(--p-amber-200);
+  --state-overdue-accent:  var(--p-amber-600);  /* 3.6:1 on white — icons/stripes must clear 3:1 */
+
+  --state-overstay-fg:      var(--p-red-700);
+  --state-overstay-bg:      var(--p-red-50);
+  --state-overstay-border:  var(--p-red-200);
+  --state-overstay-accent:  var(--p-red-600);
+
+  --state-checked-out-fg:      var(--p-cyan-700);
+  --state-checked-out-bg:      var(--p-cyan-50);
+  --state-checked-out-border:  var(--p-cyan-200);
+  --state-checked-out-accent:  var(--p-cyan-600);
+
+  --state-no-show-fg:      var(--p-n-600);
+  --state-no-show-bg:      var(--p-n-50);
+  --state-no-show-border:  var(--p-n-300);   /* rendered dashed */
+  --state-no-show-accent:  var(--p-n-400);
+
+  --state-cancelled-fg:      var(--p-n-500);
+  --state-cancelled-bg:      var(--p-n-50);
+  --state-cancelled-border:  var(--p-n-200);
+  --state-cancelled-accent:  var(--p-n-400);
+
+  /* Feedback (system messaging, not visit state) */
+  --feedback-info-fg:     var(--p-brand-700);
+  --feedback-info-bg:     var(--p-brand-50);
+  --feedback-info-border: var(--p-brand-200);
+
+  --feedback-success-fg:     var(--p-teal-700);
+  --feedback-success-bg:     var(--p-teal-50);
+  --feedback-success-border: var(--p-teal-200);
+
+  --feedback-warning-fg:     var(--p-amber-700);
+  --feedback-warning-bg:     var(--p-amber-50);
+  --feedback-warning-border: var(--p-amber-200);
+
+  --feedback-danger-fg:     var(--p-red-700);
+  --feedback-danger-bg:     var(--p-red-50);
+  --feedback-danger-border: var(--p-red-200);
+  --feedback-danger-base:   var(--p-red-600);
+  --feedback-danger-hover:  var(--p-red-700);
+  --feedback-danger-on:     var(--p-n-0);      /* 4.8:1 on the danger fill */
+
+  /* Role accents — a thin identity stripe per portal, never a status signal */
+  --role-interviewer: var(--p-brand-600);
+  --role-security:    var(--p-cyan-700);
+  --role-admin:       var(--p-violet-700);
+
+  /* Typography semantics */
+  --font-body:    var(--p-font-sans);
+  --font-display: var(--p-font-sans);
+  --font-numeric: var(--p-font-mono);   /* times, counters, IDs */
+
+  /* Shadows */
+  --shadow-card:    var(--p-shadow-1);
+  --shadow-raised:  var(--p-shadow-2);
+  --shadow-overlay: var(--p-shadow-3);
+  --shadow-modal:   var(--p-shadow-4);
+  --shadow-alert:   0 0 0 1px var(--state-overstay-border),
+                    0 6px 20px rgba(179, 32, 28, 0.18);
+}
+
+/* ---------------------------------------------------------------------------
+   LAYER 2b — SEMANTIC (dark theme)
+   Explicit [data-theme] wins both ways; system preference applies when the
+   user has made no explicit choice.
+   --------------------------------------------------------------------------- */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+
+    --surface-canvas:   var(--p-n-950);
+    --surface-raised:   var(--p-n-900);
+    --surface-sunken:   #10161f;
+    --surface-overlay:  var(--p-n-800);
+    --surface-inverse:  var(--p-n-50);
+    --surface-scrim:    rgba(0, 0, 0, 0.68);
+    --surface-hover:    #1a212c;
+    --surface-active:   #222a37;
+    --surface-selected: #1b2440;
+
+    --text-primary:   #eef1f6;
+    --text-secondary: #b3bdcc;
+    --text-tertiary:  #8a95a6;
+    --text-disabled:  #5c6675;
+    --text-inverse:   var(--p-n-900);
+    --text-link:      var(--p-brand-300);
+    --text-brand:     var(--p-brand-300);
+
+    --border-subtle:  #1e2632;
+    --border-default: #2b3443;
+    --border-strong:  #3d4859;
+    --border-inverse: var(--p-n-200);
+
+    --accent-base:      var(--p-brand-500);
+    --accent-hover:     var(--p-brand-400);
+    --accent-active:    var(--p-brand-300);
+    --accent-subtle-bg: #1a2444;
+    --accent-subtle-fg: var(--p-brand-200);
+    --accent-on-accent: #0b0f17;
+    --accent-ring:      var(--p-brand-300);
+
+    --state-expected-fg:     #c3cbd8;
+    --state-expected-bg:     #1a212c;
+    --state-expected-border: #2f3845;
+    --state-expected-accent: #8a95a6;
+
+    --state-checked-in-fg:     #6fdcb6;
+    --state-checked-in-bg:     #0d2a22;
+    --state-checked-in-border: #1d5343;
+    --state-checked-in-accent: #19b687;
+
+    --state-extended-fg:     #c4a9ff;
+    --state-extended-bg:     #211a3a;
+    --state-extended-border: #403068;
+    --state-extended-accent: #9b6bff;
+
+    --state-overdue-fg:     #ffc167;
+    --state-overdue-bg:     #33210a;
+    --state-overdue-border: #6b4512;
+    --state-overdue-accent: #f5a524;
+
+    --state-overstay-fg:     #ff948c;
+    --state-overstay-bg:     #3a1413;
+    --state-overstay-border: #782522;
+    --state-overstay-accent: #f0564e;
+
+    --state-checked-out-fg:     #7ccbe6;
+    --state-checked-out-bg:     #0c2630;
+    --state-checked-out-border: #1b4a5c;
+    --state-checked-out-accent: #38a7c9;
+
+    --state-no-show-fg:     #aab3c0;
+    --state-no-show-bg:     #181f28;
+    --state-no-show-border: #3d4859;
+    --state-no-show-accent: #788394;
+
+    --state-cancelled-fg:     #98a2b1;
+    --state-cancelled-bg:     #181f28;
+    --state-cancelled-border: #2b3443;
+    --state-cancelled-accent: #6b7585;
+
+    --feedback-info-fg:     var(--p-brand-200);
+    --feedback-info-bg:     #1a2444;
+    --feedback-info-border: #2f3f78;
+
+    --feedback-success-fg:     #6fdcb6;
+    --feedback-success-bg:     #0d2a22;
+    --feedback-success-border: #1d5343;
+
+    --feedback-warning-fg:     #ffc167;
+    --feedback-warning-bg:     #33210a;
+    --feedback-warning-border: #6b4512;
+
+    --feedback-danger-fg:     #ff948c;
+    --feedback-danger-bg:     #3a1413;
+    --feedback-danger-border: #782522;
+    --feedback-danger-base:   #ef6a65;
+    --feedback-danger-hover:  #f2807a;
+    --feedback-danger-on:     var(--p-n-900);    /* 5.8:1 — white would fail on this fill */
+
+    --role-interviewer: var(--p-brand-400);
+    --role-security:    #38a7c9;
+    --role-admin:       #9b6bff;
+
+    --shadow-card:    0 1px 2px rgba(0, 0, 0, 0.5);
+    --shadow-raised:  0 2px 6px rgba(0, 0, 0, 0.55);
+    --shadow-overlay: 0 10px 30px rgba(0, 0, 0, 0.6);
+    --shadow-modal:   0 24px 60px rgba(0, 0, 0, 0.7);
+    --shadow-alert:   0 0 0 1px var(--state-overstay-border),
+                      0 6px 24px rgba(240, 86, 78, 0.28);
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --surface-canvas:   var(--p-n-950);
+  --surface-raised:   var(--p-n-900);
+  --surface-sunken:   #10161f;
+  --surface-overlay:  var(--p-n-800);
+  --surface-inverse:  var(--p-n-50);
+  --surface-scrim:    rgba(0, 0, 0, 0.68);
+  --surface-hover:    #1a212c;
+  --surface-active:   #222a37;
+  --surface-selected: #1b2440;
+
+  --text-primary:   #eef1f6;
+  --text-secondary: #b3bdcc;
+  --text-tertiary:  #8a95a6;
+  --text-disabled:  #5c6675;
+  --text-inverse:   var(--p-n-900);
+  --text-link:      var(--p-brand-300);
+  --text-brand:     var(--p-brand-300);
+
+  --border-subtle:  #1e2632;
+  --border-default: #2b3443;
+  --border-strong:  #3d4859;
+  --border-inverse: var(--p-n-200);
+
+  --accent-base:      var(--p-brand-500);
+  --accent-hover:     var(--p-brand-400);
+  --accent-active:    var(--p-brand-300);
+  --accent-subtle-bg: #1a2444;
+  --accent-subtle-fg: var(--p-brand-200);
+  --accent-on-accent: #0b0f17;
+  --accent-ring:      var(--p-brand-300);
+
+  --state-expected-fg:     #c3cbd8;
+  --state-expected-bg:     #1a212c;
+  --state-expected-border: #2f3845;
+  --state-expected-accent: #8a95a6;
+
+  --state-checked-in-fg:     #6fdcb6;
+  --state-checked-in-bg:     #0d2a22;
+  --state-checked-in-border: #1d5343;
+  --state-checked-in-accent: #19b687;
+
+  --state-extended-fg:     #c4a9ff;
+  --state-extended-bg:     #211a3a;
+  --state-extended-border: #403068;
+  --state-extended-accent: #9b6bff;
+
+  --state-overdue-fg:     #ffc167;
+  --state-overdue-bg:     #33210a;
+  --state-overdue-border: #6b4512;
+  --state-overdue-accent: #f5a524;
+
+  --state-overstay-fg:     #ff948c;
+  --state-overstay-bg:     #3a1413;
+  --state-overstay-border: #782522;
+  --state-overstay-accent: #f0564e;
+
+  --state-checked-out-fg:     #7ccbe6;
+  --state-checked-out-bg:     #0c2630;
+  --state-checked-out-border: #1b4a5c;
+  --state-checked-out-accent: #38a7c9;
+
+  --state-no-show-fg:     #aab3c0;
+  --state-no-show-bg:     #181f28;
+  --state-no-show-border: #3d4859;
+  --state-no-show-accent: #788394;
+
+  --state-cancelled-fg:     #98a2b1;
+  --state-cancelled-bg:     #181f28;
+  --state-cancelled-border: #2b3443;
+  --state-cancelled-accent: #6b7585;
+
+  --feedback-info-fg:     var(--p-brand-200);
+  --feedback-info-bg:     #1a2444;
+  --feedback-info-border: #2f3f78;
+
+  --feedback-success-fg:     #6fdcb6;
+  --feedback-success-bg:     #0d2a22;
+  --feedback-success-border: #1d5343;
+
+  --feedback-warning-fg:     #ffc167;
+  --feedback-warning-bg:     #33210a;
+  --feedback-warning-border: #6b4512;
+
+  --feedback-danger-fg:     #ff948c;
+  --feedback-danger-bg:     #3a1413;
+  --feedback-danger-border: #782522;
+  --feedback-danger-base:   #ef6a65;
+  --feedback-danger-hover:  #f2807a;
+  --feedback-danger-on:     var(--p-n-900);    /* 5.8:1 — white would fail on this fill */
+
+  --role-interviewer: var(--p-brand-400);
+  --role-security:    #38a7c9;
+  --role-admin:       #9b6bff;
+
+  --shadow-card:    0 1px 2px rgba(0, 0, 0, 0.5);
+  --shadow-raised:  0 2px 6px rgba(0, 0, 0, 0.55);
+  --shadow-overlay: 0 10px 30px rgba(0, 0, 0, 0.6);
+  --shadow-modal:   0 24px 60px rgba(0, 0, 0, 0.7);
+  --shadow-alert:   0 0 0 1px var(--state-overstay-border),
+                    0 6px 24px rgba(240, 86, 78, 0.28);
+}
+
+/* ---------------------------------------------------------------------------
+   LAYER 3 — COMPONENT TOKENS + DENSITY
+   "office" is the desk default. "gate" is the phone/tablet profile at the
+   entrance: larger targets, larger type, more generous rhythm (NFR-1.2,
+   NFR-4.3). The gate profile is applied automatically on coarse pointers.
+   --------------------------------------------------------------------------- */
+:root,
+:root[data-density="office"] {
+  --control-height-sm:  28px;
+  --control-height-md:  36px;
+  --control-height-lg:  44px;
+  --touch-target-min:   40px;
+  --row-min-height:     56px;
+  --font-size-base:     var(--p-fs-md);
+  --font-size-control:  var(--p-fs-sm);
+  --gap-page:           var(--p-space-6);
+  --gap-section:        var(--p-space-6);
+  --gap-card:           var(--p-space-5);
+  --radius-control:     var(--p-radius-sm);
+  --radius-card:        var(--p-radius-lg);
+  --avatar-thumb:       40px;
+}
+
+:root[data-density="gate"] {
+  --control-height-sm:  40px;
+  --control-height-md:  48px;
+  --control-height-lg:  56px;
+  --touch-target-min:   56px;
+  --row-min-height:     76px;
+  --font-size-base:     1.0625rem;   /* 17px */
+  --font-size-control:  var(--p-fs-md);
+  --gap-page:           var(--p-space-4);
+  --gap-section:        var(--p-space-5);
+  --gap-card:           var(--p-space-4);
+  --radius-control:     var(--p-radius-md);
+  --radius-card:        var(--p-radius-lg);
+  --avatar-thumb:       52px;
+}
+
+@media (pointer: coarse) {
+  :root:not([data-density="office"]) {
+    --control-height-sm:  40px;
+    --control-height-md:  48px;
+    --control-height-lg:  56px;
+    --touch-target-min:   56px;
+    --row-min-height:     76px;
+    --font-size-base:     1.0625rem;
+    --font-size-control:  var(--p-fs-md);
+    --avatar-thumb:       52px;
+  }
+}
+
+/* Reduced motion: every transition collapses, nothing is lost but the easing. */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --p-dur-instant: 1ms;
+    --p-dur-fast:    1ms;
+    --p-dur-base:    1ms;
+    --p-dur-slow:    1ms;
+  }
+}
+
+/* Forced colours (Windows high contrast): let the OS win, keep the structure. */
+@media (forced-colors: active) {
+  :root {
+    --shadow-card: none;
+    --shadow-raised: none;
+    --shadow-overlay: none;
+    --shadow-modal: none;
+    --shadow-alert: none;
+  }
+}
