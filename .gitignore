@@ -1,0 +1,11 @@
+# Node
+node_modules/
+FE/dist/
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+
+# SQLite
+*.db
