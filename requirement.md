@@ -1,9 +1,16 @@
 # Visitor & Interview Candidate Tracking System — Requirements
 
-**Version:** 1.0 (Draft for review)
+**Version:** 1.1
 **Date:** 2026-12-15
-**Status:** Requirements baseline — no implementation started
+**Status:** Requirements baseline — all open items resolved; approved for build
 **Author:** Business Analysis, derived from stakeholder clarification session
+
+**Change log**
+- **v1.1** — Closed every open item in §10 (O-1…O-7) and the five items raised during
+  specification (§10.2, S-1…S-5). Added the adopted consent-notice wording (§10.1). Extended the
+  decision record with D-10…D-21. Updated §3.1 and FR-10.1 to match the decisions. No functional
+  scope was added, removed or changed.
+- **v1.0** — Requirements baseline from the stakeholder clarification session.
 
 ---
 
@@ -85,7 +92,7 @@ Prevent unauthorised entry and eliminate unaccounted-for visitors on the premise
 - Email and password authentication with role-based authorisation.
 - Admin creates and manages all accounts (Interviewer, Security, Admin).
 - Passwords stored using a modern one-way hash; minimum length and complexity enforced.
-- Session expires after a period of inactivity; the Security gate session may use a longer timeout to avoid repeated logins during a shift (configurable — see O-3).
+- Session expires after a period of inactivity; the Security gate session uses a longer timeout to avoid repeated logins during a shift. Configurable, resolved per role: **30 minutes for office users (Interviewer, Admin), 12 hours for the gate (Security)** — see D-12.
 - Failed-login throttling to resist brute force.
 
 ---
@@ -287,11 +294,11 @@ CHECKED_IN | OVERDUE | EXTENDED | OVERSTAY  ──check-out──>  CHECKED_OUT
 
 ### FR-10 — Data retention and privacy
 
-**FR-10.1** Candidate photographs and personal details (name, mobile, email, ID proof type and digits) are **automatically and permanently purged 90 days after the visit date,** by a scheduled job.
+**FR-10.1** Candidate photographs and personal details (name, mobile, email, ID proof type and digits, position applied for) are **automatically and permanently purged 90 days after the visit date,** by a scheduled job.
 
 **FR-10.2** After purge, an **anonymised visit record is retained indefinitely** for reporting: visit ID, date, scheduled and actual times, extensions used, final state, interviewer, and location. The candidate becomes non-identifiable.
 
-**FR-10.3** At check-in, the screen displays a consent / privacy notice explaining that a photograph is being taken for security purposes and will be retained for 90 days. The guard confirms the candidate has been shown this notice.
+**FR-10.3** At check-in, the screen displays a consent / privacy notice explaining that a photograph is being taken for security purposes and will be retained for 90 days. The guard confirms the candidate has been shown this notice. The adopted wording is in §10.1; it is held as configuration so it can be revised without a code change.
 
 **FR-10.4** Full ID proof numbers are **never** captured or stored — last 4 digits only.
 
@@ -388,17 +395,56 @@ CHECKED_IN | OVERDUE | EXTENDED | OVERSTAY  ──check-out──>  CHECKED_OUT
 
 ---
 
-## 10. Open items for decision before build
+## 10. Resolved items
 
-| # | Item | Notes |
-|---|---|---|
-| O-1 | Technology stack (frontend framework, backend, database, image storage) | Not yet decided. Constraint: responsive web, single codebase, server-enforced authorisation |
-| O-2 | Hosting environment (cloud provider / on-premises) | Affects image storage and scheduled-job design |
-| O-3 | Session timeout values for the gate device vs office users | Suggested: longer for gate to avoid shift-time re-logins |
-| O-4 | Exact wording of the candidate privacy / consent notice shown at check-in | Requires internal legal / HR sign-off |
-| O-5 | Whether "end of day" is a fixed clock time or configurable per site | Affects the no-show job and the check-in window |
-| O-6 | Initial Admin account provisioning method | Seed script vs manual setup |
-| O-7 | Branding, visual design and any design-system constraints | None supplied |
+All seven items that were open in v1.0 are **now decided**. Each is recorded in §12 and
+implemented by `plan/plan.md` §1. Nothing in this section changes the functional scope — these are
+the implementation choices the specifications deliberately left to the build.
+
+| # | Item (open in v1.0) | Decision | Ref |
+|---|---|---|---|
+| O-1 | Technology stack | Responsive web, single codebase: **React 19 + TypeScript + Vite** frontend, **FastAPI + SQLAlchemy + SQLite** backend, photographs in **access-controlled local file storage** served only through an authorising endpoint. Dashboard and notification freshness by **client polling every 10 seconds** — within the 30-second budget of NFR-2.2 and AC-1. | D-10 |
+| O-2 | Hosting environment | **Single on-premises node.** The three scheduled jobs run in-process inside the application, guarded so two runs of the same job cannot overlap. | D-11 |
+| O-3 | Session timeout values | **Office (Interviewer, Admin): 30 minutes** inactivity. **Gate (Security): 12 hours**, covering a full shift. Both configurable, resolved per role. | D-12 |
+| O-4 | Consent / privacy notice wording | **Adopted — the text in §10.1.** Held as configuration, so legal / HR may revise the wording without a code change. | D-13 |
+| O-5 | Definition of "end of day" | **A fixed site-local clock time, 23:59:59**, held as one configuration value. The check-in grace window (FR-3.7, BR-3) and the no-show job (FR-8.1) read that same value, so they can never disagree. | D-14 |
+| O-6 | Initial Admin provisioning | **An idempotent seed script**, run once at install, creating the first Admin account. | D-15 |
+| O-7 | Branding and design system | **The "Gatehouse" design system** in `design/` — its token layer, component inventory and eleven screen specifications. | D-16 |
+
+### 10.1 Candidate consent and privacy notice (O-4)
+
+Displayed at check-in before the photograph is taken (FR-10.3). The guard confirms the candidate
+has been shown it. Adopted as the v1 wording; legal / HR may revise it, and because it is held as
+configuration no code change is needed to do so.
+
+> **Photograph and privacy notice**
+>
+> We are taking your photograph as a record that you entered this building today. It is held
+> securely, is seen only by the staff responsible for your visit and for site security, and is not
+> used for any other purpose. We do not use it to identify you automatically or match it against
+> any other record.
+>
+> Your photograph, and the details given when your interview was arranged — your name, mobile
+> number, email address, the type and last four digits of your ID, and the role you applied for —
+> are permanently deleted 90 days after your visit. After that, only an anonymous record of the
+> visit's date and times remains, which cannot be traced back to you.
+>
+> We never record your full ID number at any point.
+>
+> If you would like your details deleted sooner, tell your interviewer and they will arrange it.
+
+### 10.2 Items raised during specification
+
+Five further questions surfaced while the module specifications were written. Each was explicitly
+left to the requirement owner rather than assumed. All five are now decided.
+
+| # | Item | Decision | Ref |
+|---|---|---|---|
+| S-1 | Mobile and email validation rules (FR-1.1 says "validated format" without defining it) | **Mobile:** accepted as typed, including spaces, hyphens, brackets and an optional leading `+`; normalised to digits before validation and storage; **10–15 digits** after normalisation (the ITU-T E.164 maximum). **Email:** exactly one `@`, a non-empty local part, a dotted domain whose final label is at least two characters, **254 characters maximum**, stored lower-cased. Candidate email is not restricted to any domain — A6 applies to interviewers, not candidates. | D-17 |
+| S-2 | Whether candidate mobile and email belong in the CSV export | **Excluded.** FR-9.5 describes the export as "visit and timing data", and FR-9.2 does not list contact details among the log's displayed fields. The export is **14 columns**, as listed in `specifications/export/spec.md` §5.1. | D-18 |
+| S-3 | Whether an export is itself an audited event (absent from FR-9.3's list) | **Recorded, but not in the visit audit trail.** An export spans many visits and does not fit a per-visit audit row, and FR-9.3's list of eleven event types stays closed and unchanged. Exports are written to a **separate export log** holding the acting Admin, the server timestamp, the filters applied and the row count. Admin-readable, never editable. | D-19 |
+| S-4 | Treatment of `position applied for` and the staff-reference fields at purge | **`position applied for` is purged** as candidate detail — it is absent from FR-10.2's retained list, and together with date and location it could help re-identify a candidate. **`checked in by`, `checked out by`, `overstay acknowledged by` and `created at` are retained**: they identify staff and operational timing, not the candidate, and FR-10.2 keeps the visit's operational record. | D-20 |
+| S-5 | Scale envelope for v1 | **A single node serving a single gate** (A4), sized to NFR-2.5: 100 registrations and 50 concurrent on-premises visitors per day, 20 concurrent users. Multiple gates, buildings or application instances are future scope (§11) and would require moving the scheduled jobs out of the application process and the photographs to object storage. | D-21 |
 
 ---
 
@@ -433,3 +479,22 @@ Decisions confirmed with the stakeholder on 2026-12-15:
 | D-7 | Photo and personal data retention | Auto-purge after 90 days; anonymised visit log retained |
 | D-8 | Scheduling edge cases | 60-minute grace window, auto no-show, reschedule / cancel while EXPECTED only |
 | D-9 | Reporting in v1 | Visit log + immutable audit trail + CSV export (no analytics dashboard) |
+
+Open items O-1…O-7 and the specification-raised items S-1…S-5 were decided on 2026-12-15, closing
+§10. These decisions are implementation choices; none of them alters the functional scope agreed
+in D-1…D-9.
+
+| # | Question | Decision |
+|---|---|---|
+| D-10 | Technology stack (O-1) | React 19 + TypeScript + Vite; FastAPI + SQLAlchemy + SQLite; photographs in access-controlled local file storage; dashboard and notification freshness by 10-second client polling |
+| D-11 | Hosting environment (O-2) | Single on-premises node; the three scheduled jobs run in-process, guarded against overlapping runs |
+| D-12 | Session timeouts (O-3) | 30 minutes inactivity for office users; 12 hours for the gate; both configurable per role |
+| D-13 | Consent-notice wording (O-4) | Adopted as §10.1; held as configuration so it can be revised without a code change |
+| D-14 | Definition of end of day (O-5) | A fixed site-local 23:59:59, held as one value shared by the check-in window and the no-show job |
+| D-15 | Initial Admin provisioning (O-6) | An idempotent seed script run once at install |
+| D-16 | Branding and design system (O-7) | The "Gatehouse" design system in `design/` |
+| D-17 | Mobile and email validation (S-1) | Mobile normalised to 10–15 digits with an optional leading `+`; email single `@`, dotted domain, 254 characters maximum, stored lower-cased |
+| D-18 | Contact details in the CSV export (S-2) | Excluded; the export is the 14 columns of `specifications/export/spec.md` §5.1 |
+| D-19 | Whether exports are audited (S-3) | Recorded in a separate export log — actor, timestamp, filters, row count — leaving FR-9.3's eleven event types closed and unchanged |
+| D-20 | Purge treatment of `position applied for` (S-4) | Purged as candidate detail; the staff-reference and creation-time fields are retained |
+| D-21 | Scale envelope (S-5) | A single node serving a single gate, sized to NFR-2.5 |
