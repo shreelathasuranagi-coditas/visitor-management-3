@@ -1,3 +1,9 @@
 fastapi
 uvicorn[standard]
 sqlalchemy
+argon2-cffi
+Pillow
+python-multipart
+pytest
+httpx
+tzdata
